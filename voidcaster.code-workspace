@@ -1,0 +1,73 @@
+{
+    "folders": [
+        {
+            "name": "VOIDCASTER",
+            "path": "."
+        }
+    ],
+    "settings": {
+        "files.associations": {
+            "*.h": "c"
+        },
+        "editor.tabSize": 4,
+        "editor.insertSpaces": 4,
+        "editor.rulers": [
+            80
+        ],
+        "editor.minimap.enabled": false,
+        "workbench.editor.enablePreview": false,
+        "files.trimTrailingWhitespace": true,
+        "files.insertFinalNewline": true,
+        "files.exclude": {
+            "**/build": true
+        },
+        "terminal.integrated.cwd": "${workspaceFolder}"
+    },
+    "tasks": {
+        "version": "2.0.0",
+        "tasks": [
+            {
+                "label": "Build VOIDCASTER",
+                "type": "shell",
+                "command": "make",
+                "group": {
+                    "kind": "build",
+                    "isDefault": true
+                },
+                "problemMatcher": [
+                    "$gcc"
+                ]
+            },
+            {
+                "label": "Run VOIDCASTER",
+                "type": "shell",
+                "command": "./voidcaster",
+                "dependsOn": "Build VOIDCASTER",
+                "presentation": {
+                    "focus": true,
+                    "panel": "new"
+                },
+                "problemMatcher": []
+            },
+            {
+                "label": "Render snapshot",
+                "type": "shell",
+                "command": "./voidcaster --snapshot preview.ppm --width 960 --height 540",
+                "dependsOn": "Build VOIDCASTER",
+                "problemMatcher": []
+            },
+            {
+                "label": "Run benchmark",
+                "type": "shell",
+                "command": "./voidcaster --bench 200 --width 640 --height 360",
+                "dependsOn": "Build VOIDCASTER",
+                "problemMatcher": []
+            }
+        ]
+    },
+    "extensions": {
+        "recommendations": [
+            "ms-vscode.cpptools"
+        ]
+    }
+}

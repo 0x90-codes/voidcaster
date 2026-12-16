@@ -1,0 +1,16 @@
+# Build output
+/build/
+/voidcaster
+
+# Object files and dependency files
+*.o
+*.d
+
+# Generated snapshots and temporary images
+*.ppm
+/*.png
+
+# Local editor and OS files
+.DS_Store
+*.swp
+*~

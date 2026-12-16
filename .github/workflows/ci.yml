@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential python3
+
+      - name: Verify amalgamated source
+        run: |
+          python3 tools/amalgamate.py
+          git diff --exit-code -- voidcaster.c
+
+      - name: Build modular implementation
+        run: |
+          make clean
+          make
+
+      - name: Build standalone implementation
+        run: make single
+
+      - name: Run test target
+        run: make test
+
+      - name: Build sanitizer binary
+        run: make asan
+
+      - name: Run sanitizer snapshot and benchmark
+        env:
+          ASAN_OPTIONS: detect_leaks=1
+          UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+        run: |
+          ./build/voidcaster-asan --snapshot /tmp/voidcaster-asan.ppm \
+            --width 320 --height 180
+          ./build/voidcaster-asan --bench 5 --width 160 --height 90

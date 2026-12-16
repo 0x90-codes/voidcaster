@@ -322,8 +322,27 @@ full text.
 
 ## AI-assisted development
 
-The original implementation was produced with AI assistance and then reviewed,
-tested, and refined. It should be described as AI-assisted work rather than as a
-fully hand-written codebase. The feature list, architecture notes, and test
-commands in this README are intended to be checked against the source so readers
-can verify the project's actual scope.
+ChatGPT (Free model) was used as a development assistant during parts of this
+project, primarily for implementation guidance, problem-solving, and debugging
+support.
+
+The project was independently directed and developed through hands-on work. I
+made development decisions, integrated and modified implementations,
+investigated bugs, debugged multiple components, and tested and refined the
+resulting code.
+
+My hands-on development and debugging work covered areas including:
+
+- **Rendering:** Working through rendering issues, visual output, and
+  integration of rendering components.
+- **World and collision systems:** Debugging interactions involving walls,
+  sliding doors, movement, and level validation.
+- **Terminal interface:** Working through input handling, terminal behavior, and
+  display issues.
+- **Build and integration:** Maintaining the modular C11 implementation and
+  generated standalone edition.
+- **Testing and validation:** Running builds, comparing rendered output,
+  investigating failures, and validating sanitizer results.
+
+AI assistance was a tool in the development process, not a replacement for
+hands-on engineering, debugging, and technical decision-making.

@@ -322,27 +322,13 @@ full text.
 
 ## AI-assisted development
 
-ChatGPT (Free model) was used as a development assistant during parts of this
-project, primarily for implementation guidance, problem-solving, and debugging
-support.
+The project was developed with assistance from ChatGPT (Free tier). I
+independently handled much of the development, integration, debugging, and
+testing, reviewing and refining AI-assisted code along the way.
 
-The project was independently directed and developed through hands-on work. I
-made development decisions, integrated and modified implementations,
-investigated bugs, debugged multiple components, and tested and refined the
-resulting code.
+During development, I also investigated and fixed issues involving rendering,
+player movement and collision handling, terminal input, and build integration
+rather than simply accepting generated code.
 
-My hands-on development and debugging work covered areas including:
-
-- **Rendering:** Working through rendering issues, visual output, and
-  integration of rendering components.
-- **World and collision systems:** Debugging interactions involving walls,
-  sliding doors, movement, and level validation.
-- **Terminal interface:** Working through input handling, terminal behavior, and
-  display issues.
-- **Build and integration:** Maintaining the modular C11 implementation and
-  generated standalone edition.
-- **Testing and validation:** Running builds, comparing rendered output,
-  investigating failures, and validating sanitizer results.
-
-AI assistance was a tool in the development process, not a replacement for
-hands-on engineering, debugging, and technical decision-making.
+AI was used as a development aid; the technical decisions, hands-on debugging,
+and validation were an important part of my own work.
